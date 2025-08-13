@@ -1,0 +1,22 @@
+<div class="app">
+  <!-- Botão de alternância de tema -->
+  <button 
+    class="theme-toggle" 
+    (click)="toggleTheme()" 
+    [title]="getThemeText()"
+    aria-label="Alternar tema">
+    <img [src]="getThemeIcon()" alt="Alternar tema" class="icon icon-20 icon-dark-invert" />
+  </button>
+
+  <header>
+    <h1>
+      <img src="/icons/torso.svg" alt="Ícone tronco" class="icon icon-28 icon-dark-invert" />
+      Você é seu Personal!
+    </h1>
+    <app-navbar></app-navbar>
+  </header>
+
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>

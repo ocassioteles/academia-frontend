@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/server",
+    "module": "ESNext",
+    "target": "ES2022",
+    "types": [
+      "node"
+    ]
+  },
+  "files": [
+    "src/server.ts"
+  ]
+}

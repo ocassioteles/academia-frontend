@@ -7,7 +7,10 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:academia-frontend": "node dist/academia-frontend/server/server.mjs"
+    "build:ssr": "ng build && ng run academia-frontend:server",
+    "serve:ssr": "node dist/academia-frontend/server/main.js",
+    "serve:ssr:academia-frontend": "node dist/academia-frontend/server/server.mjs",
+    "run:all": "node node_modules/@angular-architects/module-federation/src/server/mf-dev-server.js"
   },
   "prettier": {
     "overrides": [
@@ -21,7 +24,7 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/common": "^20.0.0",
+    "@angular/common": "^20.0.6",
     "@angular/compiler": "^20.0.0",
     "@angular/core": "^20.0.0",
     "@angular/forms": "^20.0.0",
@@ -31,9 +34,12 @@
     "@angular/ssr": "^20.0.5",
     "express": "^5.1.0",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
+    "tslib": "^2.3.0",
+    "zone.js": "^0.15.1"
   },
   "devDependencies": {
+    "@angular-architects/module-federation": "^20.0.0",
+    "@angular-devkit/build-angular": "^20.0.5",
     "@angular/build": "^20.0.5",
     "@angular/cli": "^20.0.5",
     "@angular/compiler-cli": "^20.0.0",
@@ -46,6 +52,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "ngx-build-plus": "^20.0.0",
     "typescript": "~5.8.2"
   }
 }

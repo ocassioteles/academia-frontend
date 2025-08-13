@@ -1,0 +1,32 @@
+<div class="container">
+  <h2>
+    <img src="/icons/users.svg" alt="Alunos" class="icon icon-24 icon-dark-invert" />
+    Alunos da Academia
+  </h2>
+
+  <div *ngIf="loading" class="loading">
+    Carregando usuários...
+  </div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && !error" class="users-grid">
+    <div *ngFor="let user of users" class="user-card">
+      <h3>{{ user.name }}</h3>
+      <p>
+        <strong><img src="/icons/email.svg" alt="Email" class="icon icon-16 icon-dark-invert" /> Email:</strong>
+        {{ user.email }}
+      </p>
+      <p *ngIf="user.phone">
+        <strong><img src="/icons/phone.svg" alt="Telefone" class="icon icon-16 icon-dark-invert" /> Telefone:</strong>
+        {{ user.phone }}
+      </p>
+      <p>
+        <strong><img src="/icons/calendar.svg" alt="Cadastro" class="icon icon-16 icon-dark-invert" /> Cadastro:</strong>
+        {{ user.createdAt | date:'dd/MM/yyyy' }}
+      </p>
+    </div>
+  </div>
+</div>

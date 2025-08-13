@@ -1,12 +1,8 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { provideRouter } from '@angular/router';
+import { routes } from './app.routes';
+import { AppComponent } from './app.component';
 
-@Component({
-  selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
-})
-export class App {
-  protected title = 'academia-frontend';
-}
+export const App = {
+  component: AppComponent,
+  providers: [provideRouter(routes)],
+};

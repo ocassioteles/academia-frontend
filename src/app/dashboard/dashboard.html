@@ -1,0 +1,104 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <h1>Meus Treinos</h1>
+    <div class="user-greeting">
+      <span>Olá, {{ userName }}!</span>
+      <div class="current-date">{{ currentDate | date:'dd/MM/yyyy' }}</div>
+    </div>
+  </header>
+
+  <!-- Motivação do dia -->
+  <section class="motivation-section">
+    <blockquote>
+      <p>"{{ motivationalQuote }}"</p>
+    </blockquote>
+  </section>
+
+  <!-- Estatísticas Semanais -->
+  <section class="stats-section">
+    <h2>Estatísticas da Semana</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon"><img src="/icons/dumbbell.svg" alt="Treinos" class="icon icon-28 icon-dark-invert" /></div>
+        <div class="stat-content">
+          <h3>{{ weeklyStats.totalWorkouts }}</h3>
+          <p>Treinos Realizados</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><img src="/icons/stopwatch.svg" alt="Tempo total" class="icon icon-28 icon-dark-invert" /></div>
+        <div class="stat-content">
+          <h3>{{ weeklyStats.totalTime }}</h3>
+          <p>Minutos Treinados</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><img src="/icons/hourglass.svg" alt="Média por treino" class="icon icon-28 icon-dark-invert" /></div>
+        <div class="stat-content">
+          <h3>{{ weeklyStats.avgWorkoutTime }}</h3>
+          <p>Média (min/treino)</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><img src="/icons/bicep.svg" alt="Maior carga" class="icon icon-28 icon-dark-invert" /></div>
+        <div class="stat-content">
+          <h3>{{ weeklyStats.strongestLift.weight }} kg</h3>
+          <p>{{ weeklyStats.strongestLift.exercise }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ações Rápidas -->
+  <section class="quick-actions">
+    <h2>Ações Rápidas</h2>
+    <div class="action-buttons">
+      <button class="action-btn primary" (click)="startNewWorkout()">
+        <span class="btn-icon"><img src="/icons/plus.svg" alt="Novo" class="icon icon-16 icon-dark-invert" /></span> Novo Treino
+      </button>
+      <button class="action-btn secondary" (click)="viewHistory()">
+        <span class="btn-icon"><img src="/icons/chart-bar.svg" alt="Histórico" class="icon icon-16 icon-dark-invert" /></span> Histórico
+      </button>
+      <button class="action-btn secondary" (click)="viewProgress()">
+        <span class="btn-icon"><img src="/icons/chart-line.svg" alt="Progresso" class="icon icon-16 icon-dark-invert" /></span> Progresso
+      </button>
+    </div>
+  </section>
+
+  <!-- Treinos Recentes -->
+  <section class="recent-workouts">
+    <div class="section-header">
+      <h2>Treinos Recentes</h2>
+      <button class="see-all-btn" (click)="viewAllWorkouts()">Ver todos</button>
+    </div>
+    <div class="workouts-list">
+      <div class="workout-card" *ngFor="let workout of recentWorkouts">
+        <div class="workout-header">
+          <h3>{{ workout.name }}</h3>
+          <div class="workout-date">{{ workout.date | date:'dd/MM/yyyy' }}</div>
+        </div>
+        <div class="workout-details">
+          <div class="workout-duration">
+            <span class="detail-icon"><img src="/icons/stopwatch.svg" alt="Duração" class="icon icon-16 icon-dark-invert" /></span> {{ workout.duration }} min
+          </div>
+          <div class="workout-exercises">
+            <span class="detail-icon"><img src="/icons/dumbbell.svg" alt="Exercícios" class="icon icon-16 icon-dark-invert" /></span> {{ workout.exercises.length }} exercícios
+          </div>
+        </div>
+        <div class="workout-exercises-preview">
+          <span class="exercise-chip" *ngFor="let exercise of workout.exercises.slice(0, 3)">
+            {{ exercise.name }}
+          </span>
+          <span class="exercise-chip more" *ngIf="workout.exercises.length > 3">
+            +{{ workout.exercises.length - 3 }} mais
+          </span>
+        </div>
+        <div class="workout-actions">
+          <button class="action-link" (click)="viewWorkout(workout.id)">Ver detalhes</button>
+          <button class="action-link" (click)="repeatWorkout(workout.id)">Repetir treino</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

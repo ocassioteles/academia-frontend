@@ -40,3 +40,50 @@ export interface WeeklyStats {
   avgWorkoutTime: number;
   strongestLift: { exercise: string; weight: number };
 }
+
+// Interfaces específicas para compatibilidade com o backend
+export interface BackendExerciseTemplate {
+  id: number;
+  name: string;
+  targetSets: number;
+  targetReps: string;
+  targetWeight?: number;
+  restTime?: number;
+  notes?: string;
+  order: number;
+}
+
+export interface BackendWorkoutTemplate {
+  id: number;
+  name: string;
+  description?: string;
+  difficulty: 'INICIANTE' | 'INTERMEDIARIO' | 'AVANCADO';
+  userId: number;
+  createdAt: string;
+  updatedAt: string;
+  user?: {
+    id: number;
+    name: string;
+    email: string;
+  };
+  exerciseTemplates?: BackendExerciseTemplate[];
+  _count?: {
+    workoutSessions: number;
+  };
+}
+
+// Interface para criar novo treino no backend
+export interface CreateWorkoutRequest {
+  name: string;
+  description?: string;
+  difficulty?: 'INICIANTE' | 'INTERMEDIARIO' | 'AVANCADO';
+  userId: number;
+  exercises?: {
+    name: string;
+    sets?: number;
+    reps?: string;
+    weight?: number;
+    restTime?: number;
+    notes?: string;
+  }[];
+}
